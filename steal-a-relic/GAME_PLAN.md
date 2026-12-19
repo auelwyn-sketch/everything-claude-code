@@ -48,7 +48,7 @@ Roblox's discovery system rewards: session length, D1/D7 retention, return rate,
 ### Heist rules
 - Carrying: −25 % WalkSpeed, a red alarm beam visible across the map, the Relic floats above your head.
 - **One Relic carried at a time.** **20 s steal cooldown.**
-- The victim gets a red HUD alert. A Shock Bat hit makes the thief drop the Relic, which snaps back to its pedestal.
+- The victim gets a red HUD alert and can chase the thief. Knocking the thief out (4 bat hits) drops the Relic on the ground (see §3c).
 - Crossing your own vault threshold = the Relic is yours (it needs a free pedestal; otherwise the steal is blocked up front).
 - **New-player immunity**: you can't be robbed for your first 10 min of play or until Rebirth 1.
 - Players can't steal from anyone **3+ rebirths below** themselves.
@@ -86,7 +86,7 @@ Research on 2026-12-19 (Reddit r/StealAnEggRoblox and r/stealabrainrot, rasdev's
 ### Our differences (all part of v1.0)
 | # | Problem in other games | What Steal a Relic does |
 |---|---|---|
-| 1 | Heists are just "run and grab" | **Relic Powers**: every Relic has one of 5 powers (Frost: slows chasers · Spark: longer bat stun · Phase: short dash · Echo: drops a decoy · Guardian: strengthens your traps). Equip one owned Relic as your **Charm** to use its power. A stolen Relic's own power also works while you carry it, so rare steals are harder to stop. |
+| 1 | Heists are just "run and grab" | **Relic Powers**: Relics give abilities, and the rarer the Relic, the stronger the ability. Equip one as your **Charm**. Get knocked out while holding Relics and they **drop on the ground** for anyone to grab. Full rules in §3c. |
 | 2 | Bases are passive; defense = one shield | **Vault Traps** (3 slots, bought with cash, upgradeable): Laser Tripwire (alarm + reveals thief), Slime Pad (slows), Spring Pad (launches intruders out). Raiding becomes skill; defense becomes creative. Bots use traps too. |
 | 3 | Robbed while the game is still loading | **Loading shield**: your vault is shielded until your client reports it's loaded, plus 60 s. |
 | 4 | Lost the item needed to rebirth | Rebirth only ever costs **cash**, never a specific Relic. A stolen Relic leaves a **Relic Echo** on its pedestal that pays 50 % of its income for 5 min (softens the loss). |
@@ -101,6 +101,65 @@ Research on 2026-12-19 (Reddit r/StealAnEggRoblox and r/stealabrainrot, rasdev's
 
 These add work mainly to Step 2a (Powers, Traps, Echo, loading shield) and Step 3a (Safe Mode, Underdog luck,
 scaled events). The build order in §11 includes them.
+
+---
+
+## 3c. Relic Powers & Knockouts
+
+**Idea:** Relics aren't only income. They give you abilities, rarer means stronger, and holding one outside
+your vault is a risk: if you're knocked out, it drops and anyone can take it.
+
+### Charm (your equipped Relic)
+- Equip **one** Relic from your pedestals as your Charm. While equipped it **leaves its pedestal and earns no
+  income**: power vs. money is the player's choice.
+- A stolen Relic you're carrying also gives you its power until you bring it home.
+
+### Power strength by rarity
+| Tier | Strength | Cooldown | Extra |
+|---|---|---|---|
+| Common | 1.0x | 20 s | |
+| Uncommon | 1.25x | 18 s | |
+| Rare | 1.5x | 16 s | |
+| Epic | 2.0x | 14 s | |
+| Legendary | 2.5x | 12 s | Unlocks its **Ultimate** (60 s cooldown) |
+| Mythic | 3.0x | 10 s | Ultimate |
+| Celestial | 4.0x | 8 s | Ultimate + a visible aura (status symbol) |
+
+Mutations add strength: Golden +10 %, Overcharged +20 %, Cosmic +30 %, Glitched +50 %.
+
+### The 5 powers (values at 1.0x)
+| Power | Ability | Ultimate (Legendary+) |
+|---|---|---|
+| Frost | Chasers within 12 studs slowed 30 % for 3 s | Freeze nearby chasers for 1.5 s |
+| Spark | Next bat hit does +50 % damage | Chain lightning hits 2 more players |
+| Phase | 15-stud dash | 2 s of invisibility (the alarm beam stays visible) |
+| Echo | Drops a decoy of you for 4 s | 3 decoys running different ways |
+| Guardian | Passive: your Vault Traps +20 % strength | Your shield gains +15 s once per raid |
+
+Each of the 21 Relics gets one power in Config (spread so every tier has several).
+
+### Health & knockouts
+- Everyone has **100 HP** (shown as hearts). The Shock Bat does 25 damage (4 hits = knockout); HP regenerates
+  10/s after 4 s without damage.
+- **Knockout** = cartoon effect (spinning stars, puff of smoke), 3 s, then you reappear at your own vault.
+  No blood, no "kill" wording anywhere.
+- **On knockout, every Relic you hold drops on the spot**: the stolen Relic you carry *and* your Charm.
+
+### Dropped Relics
+- Dropped Relics float above the ground with a glowing beam in their rarity color, plus a countdown.
+- **Anyone can pick it up** (hold the prompt 0.5 s), except players in Safe Mode.
+  - Its **owner** picks it up → it flies straight back to their pedestal.
+  - **Anyone else** picks it up → they're now carrying it (normal carry rules: slowed, alarm beam) and must get
+    it to their own vault.
+- Nobody picks it up within **30 s** → it returns to its owner's pedestal.
+- If it lands somewhere unreachable or falls off the map → it returns to its owner right away.
+- The knocked-out player can't grab it back in the first 2 s after reappearing.
+
+### Protections (so it's exciting, not cruel)
+- **Inside your own vault you can't be knocked out**: home advantage for defenders.
+- **New-player immunity and Safe Mode**: you can't be hit, and your Charm never drops.
+- Only one stolen Relic can be carried at a time (unchanged), so a knockout drops at most 2 Relics.
+- Server-authoritative: the server tracks HP, hits (distance + cooldown checked) and every dropped Relic.
 
 ---
 
@@ -250,7 +309,7 @@ steal-a-relic/
 | **1a** | Config, Types, Format, Remotes, MapBuilder, minimal Main + **economy simulator** | Arena builds itself; simulator prints pacing |
 | **1b** | DataManager (ProfileStore), VaultService (shields, bots), EconomyService | Vault assigned, pads work, data saves/loads |
 | **1c** | ConveyorService, ClientMain, HUDController, Tutorial | **Full core loop playable** |
-| **2a** | HeistService: steal, carry, alarm, Shock Bat, immunity, revenge, **Relic Powers + Charm, Vault Traps, Relic Echo, loading shield** | Steal from a bot (it uses traps and powers) and defend against one |
+| **2a** | HeistService: steal, carry, alarm, Shock Bat, immunity, revenge, **Relic Powers + Charm, HP & knockouts, dropped Relics, Vault Traps, Relic Echo, loading shield** | Steal from a bot (it uses traps and powers) and defend against one |
 | **2b** | EventService, mutations, offline earnings, VFX, SoundManager | Events, welcome-back screen |
 | **3a** | ShopUI (Gear / Upgrades / Traps / Rebirth / Index / Fusion), rebirths, **Safe Mode, Underdog luck, income-scaled events** | Full progression |
 | **3b** | MonetizationService, daily streak/quests, playtime gifts, leaderboards, mobile polish | Everything, also on phone emulation |
