@@ -72,6 +72,38 @@ Roblox's discovery system rewards: session length, D1/D7 retention, return rate,
 
 ---
 
+## 3b. What we do better than the competition (anti-boredom)
+
+Research on 2026-12-19 (Reddit r/StealAnEggRoblox and r/stealabrainrot, rasdev's clone analysis):
+- **Clones die.** Steal an Egg keeps ~92 % of its genre's players; its 95 clones share ~60K CCU and half have
+  under 100 players. The best "twist" clone (Break and Steal an Egg) peaked at ~400K CCU, then fell 84 % once
+  the twist got old. → We need a **real gameplay difference** and a **never-missed weekly update**.
+- **Top reasons players quit:** cheaters/scripts (incl. "radar" cheats), owners gifting items to favourites,
+  a mid-game wall (events locked behind huge numbers), rubber-banding/freezing while carrying, getting robbed while
+  the game is still loading on a phone, losing a specific item needed to rebirth, "advertised ≠ received",
+  toxic public servers, and "copy-paste slop".
+
+### Our differences (all part of v1.0)
+| # | Problem in other games | What Steal a Relic does |
+|---|---|---|
+| 1 | Heists are just "run and grab" | **Relic Powers**: every Relic has one of 5 powers (Frost: slows chasers · Spark: longer bat stun · Phase: short dash · Echo: drops a decoy · Guardian: strengthens your traps). Equip one owned Relic as your **Charm** to use its power. A stolen Relic's own power also works while you carry it, so rare steals are harder to stop. |
+| 2 | Bases are passive; defense = one shield | **Vault Traps** (3 slots, bought with cash, upgradeable): Laser Tripwire (alarm + reveals thief), Slime Pad (slows), Spring Pad (launches intruders out). Raiding becomes skill; defense becomes creative. Bots use traps too. |
+| 3 | Robbed while the game is still loading | **Loading shield**: your vault is shielded until your client reports it's loaded, plus 60 s. |
+| 4 | Lost the item needed to rebirth | Rebirth only ever costs **cash**, never a specific Relic. A stolen Relic leaves a **Relic Echo** on its pedestal that pays 50 % of its income for 5 min (softens the loss). |
+| 5 | Kids who hate being robbed quit | **Safe Mode** toggle in the plaza: can't steal or be stolen from, −25 % income, 10 min cooldown to switch. Everyone can play their way. |
+| 6 | Mid-game wall, events behind huge numbers | Event rewards and entry costs **scale with your own income**, never fixed giant numbers. **Underdog luck**: the lowest earner in a server gets +20 % luck. |
+| 7 | Cheaters and radar scripts | Server-authoritative everything; the client never receives other servers' data; server speed/position checks while carrying; flagged players are left off leaderboards. |
+| 8 | Owners gifting favourites | Public rule: **devs never give items to individual players.** All giveaways are server-wide and equal for everyone present. |
+| 9 | Rubber-banding/freezing while carrying | No hard teleport-back on small mismatches; speed checks use a tolerance and only act on clear cheating. |
+| 10 | "Advertised ≠ received" | Every boost shows its exact effect, and the Index shows the live odds with all your boosts applied. |
+| 11 | Missed Saturday updates | Weekly update every Saturday, **never skipped**: 4 updates finished before launch as a buffer. |
+| 12 | "Copy-paste slop" look | Own visual identity: neon vault-heist style built in code, our own Relic designs and names. Store/thumbnail lead with the twist ("Powers + Traps"), not just "Steal a ___". |
+
+These add work mainly to Step 2a (Powers, Traps, Echo, loading shield) and Step 3a (Safe Mode, Underdog luck,
+scaled events). The build order in §11 includes them.
+
+---
+
 ## 4. Economy (starting values: confirm with the simulator)
 
 Payback time grows with tier: early game feels fast, late game feels earned.
@@ -218,9 +250,9 @@ steal-a-relic/
 | **1a** | Config, Types, Format, Remotes, MapBuilder, minimal Main + **economy simulator** | Arena builds itself; simulator prints pacing |
 | **1b** | DataManager (ProfileStore), VaultService (shields, bots), EconomyService | Vault assigned, pads work, data saves/loads |
 | **1c** | ConveyorService, ClientMain, HUDController, Tutorial | **Full core loop playable** |
-| **2a** | HeistService: steal, carry, alarm, Shock Bat, immunity, revenge | Steal from a bot and defend against one |
+| **2a** | HeistService: steal, carry, alarm, Shock Bat, immunity, revenge, **Relic Powers + Charm, Vault Traps, Relic Echo, loading shield** | Steal from a bot (it uses traps and powers) and defend against one |
 | **2b** | EventService, mutations, offline earnings, VFX, SoundManager | Events, welcome-back screen |
-| **3a** | ShopUI (Gear / Upgrades / Rebirth / Index / Fusion), rebirths | Full progression |
+| **3a** | ShopUI (Gear / Upgrades / Traps / Rebirth / Index / Fusion), rebirths, **Safe Mode, Underdog luck, income-scaled events** | Full progression |
 | **3b** | MonetizationService, daily streak/quests, playtime gifts, leaderboards, mobile polish | Everything, also on phone emulation |
 | **4** | Analytics funnels (AnalyticsService), icon + thumbnails, soft launch, tuning | Real players, real numbers |
 
