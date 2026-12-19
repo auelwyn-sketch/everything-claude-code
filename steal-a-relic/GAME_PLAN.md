@@ -141,19 +141,31 @@ Week 3: Reserved Spawn product · Week 4+: a season pass with free + premium tra
 
 ## 7. Monetization (v1.0)
 
-| Item | Type | Robux | Notes |
-|---|---|---|---|
-| Server Luck Boost (2x luck, 15 min, stacks) | Dev Product | 49 / 99 / 199 | Buyer named in a server banner. Expected top earner. |
-| Starter Pack (Epic Relic + 30 min 2x cash + vault skin) | Dev Product | 79 | One-time; shown after the tutorial |
-| Cash Pack (10 / 30 / 120 min of current income) | Dev Product | 25 / 99 / 349 | Scales with progress, never useless |
-| Auto-Collect | GamePass | 199 | |
-| 2x Cash | GamePass | 299 | |
-| +4 Pedestals | GamePass | 349 | |
-| Remote Lock (lock shield from anywhere) | GamePass | 249 | |
-| Offline Vault+ (24 h cap, 75 %) | GamePass | 199 | |
-| VIP (gold tag, +20 s shield, VIP pad) | GamePass | 399 | |
-| Cosmetics: carry trails, vault skins | Pass / Product | 99 – 299 | Pure show-off, no balance risk |
-| Premium perk (+10 % cash) | Free | — | Increases Premium Payouts |
+Store shape is based on what the top games sell (checked 2026-12-19 via Roblox data): Steal An Egg sells only
+2 passes (2x Money 299, 2x Growth 467), Steal a Brainrot only 3 (2x Money 299, VIP 375, Admin Commands 7,999).
+Lesson: **few, strong passes**; most income comes from developer products.
+
+### Game passes (5)
+| Pass | Robux | Includes |
+|---|---|---|
+| 2x Cash | 299 | Doubles all income (genre-standard price) |
+| VIP | 375 | Gold name tag, +20 s shield, VIP pad, **Remote Lock** (lock shield from anywhere), **Offline Vault+** (24 h cap, 75 %) |
+| Auto-Collect | 199 | Cash goes straight to your balance |
+| +4 Pedestals | 349 | Four extra pedestal slots |
+| Event Master | 4,999 | Start a Surge event for the **whole server** every 30 min, gold server banner. Only positive effects for everyone; never targets or harms other players. |
+
+### Developer products
+| Product | Robux | Notes |
+|---|---|---|
+| Server Luck Boost (2x luck, 15 min, stacks) | 49 / 99 / 199 | Buyer named in a server banner. Expected top earner. |
+| Starter Pack (Epic Relic + 30 min 2x cash + vault skin) | 79 | One-time; shown after the tutorial |
+| Cash Pack (10 / 30 / 120 min of current income) | 25 / 99 / 349 | Scales with progress, never useless |
+| Cosmetics: carry trails, vault skins | 99 – 299 | Pure show-off, no balance risk |
+
+### Free
+| Perk | Notes |
+|---|---|
+| Premium perk (+10 % cash) | Increases Premium Payouts |
 
 Every product ID defaults to `0`. `Config.DEBUG_ALLOW_FREE_PASSES` gives everything free in Studio only.
 
