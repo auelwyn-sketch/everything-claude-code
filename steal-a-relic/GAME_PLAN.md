@@ -163,6 +163,46 @@ Each of the 21 Relics gets one power in Config (spread so every tier has several
 
 ---
 
+## 3d. Forge, Runes & Relic Ward (progression + Robux)
+
+Three systems built on Relic Powers (§3c). Rules for all three: **no random outcomes for Robux**, everything
+paid is also **earnable for free**, and paid protection is **visible** to other players.
+
+### Forge (smithing)
+- Enhance a Relic from **+1 to +10** at the Forge in the plaza. Each level: **+5 % income and +4 % power strength**.
+- Costs cash + **Relic Dust** (from Fusion, scrapping duplicates, quests and events).
+- **Success is guaranteed**: no fail chance, no "protection scrolls". Higher levels take longer
+  (+1 = 30 s … +10 = 4 h). Up to 2 Forge slots (2nd slot unlocks at Rebirth 2).
+- Enhanced Relics show a **"+N" tag** above them, which makes them prized steal targets.
+- If a forged Relic is stolen or lost, the forge levels go with it, but the old owner gets **50 % of the Dust** back.
+
+### Runes (spells on Relics)
+- Every Relic has **1 Rune socket**; reaching Forge +5 opens a **2nd socket**.
+- Runes (fixed effects):
+  | Rune | Effect |
+  |---|---|
+  | Swiftness | +10 % walk speed while the Relic is your Charm or being carried |
+  | Greed | +15 % income on its pedestal |
+  | Thorns | Anyone who hits you takes 5 damage per hit |
+  | Recall | If dropped, returns to its owner after 10 s instead of 30 s |
+  | Focus | −20 % power cooldown |
+  | Fortify | +20 HP while it's your Charm |
+- Runes are crafted from Dust + event materials, or come from quests/events.
+- **Runes are soulbound**: if the Relic is stolen or lost, its Runes go back to the owner's Rune inventory,
+  so nobody ever loses something they paid for.
+
+### Relic Ward ("keep inventory")
+- While a Ward is active, **your Charm doesn't drop** when you're knocked out.
+- A **stolen Relic you're carrying still drops** (otherwise thieves couldn't be stopped).
+- Wards last **15 min**, at most 30 min active, and show a visible gold ring around you.
+- Free sources: day 3 of the login streak, playtime gifts, some quests.
+
+### Emergency Lock
+- Instantly re-raises your vault shield for 60 s. **10 min cooldown**, and only while nobody is inside your vault
+  carrying something. Free players still have the normal Lock Pad.
+
+---
+
 ## 4. Economy (starting values: confirm with the simulator)
 
 Payback time grows with tier: early game feels fast, late game feels earned.
@@ -249,9 +289,14 @@ Lesson: **few, strong passes**; most income comes from developer products.
 | Product | Robux | Notes |
 |---|---|---|
 | Server Luck Boost (2x luck, 15 min, stacks) | 49 / 99 / 199 | Buyer named in a server banner. Expected top earner. |
-| Starter Pack (Epic Relic + 30 min 2x cash + vault skin) | 79 | One-time; shown after the tutorial |
+| Starter Pack (Epic Relic + 30 min 2x cash + vault skin + 2 Wards) | 79 | One-time; shown after the tutorial |
 | Cash Pack (10 / 30 / 120 min of current income) | 25 / 99 / 349 | Scales with progress, never useless |
-| Cosmetics: carry trails, vault skins | 99 – 299 | Pure show-off, no balance risk |
+| **Relic Ward** (15 min: your Charm doesn't drop) | 39 / 3 for 99 | Visible gold ring; carried stolen Relics still drop |
+| **Emergency Lock** (vault shield +60 s now) | 25 | 10 min cooldown |
+| **Forge Rush** (finish a forge job now) | 9 – 99 | Price scales with time left |
+| **Dust Pack** | 49 / 149 / 399 | Fixed amounts |
+| **Rune** (pick the exact Rune you want) | 99 each | Never random; soulbound |
+| Cosmetics: carry trails, vault skins, Forge glow effects | 99 – 299 | Pure show-off, no balance risk |
 
 ### Free
 | Perk | Notes |
@@ -311,7 +356,7 @@ steal-a-relic/
 | **1c** | ConveyorService, ClientMain, HUDController, Tutorial | **Full core loop playable** |
 | **2a** | HeistService: steal, carry, alarm, Shock Bat, immunity, revenge, **Relic Powers + Charm, HP & knockouts, dropped Relics, Vault Traps, Relic Echo, loading shield** | Steal from a bot (it uses traps and powers) and defend against one |
 | **2b** | EventService, mutations, offline earnings, VFX, SoundManager | Events, welcome-back screen |
-| **3a** | ShopUI (Gear / Upgrades / Traps / Rebirth / Index / Fusion), rebirths, **Safe Mode, Underdog luck, income-scaled events** | Full progression |
+| **3a** | ShopUI (Gear / Upgrades / Traps / Rebirth / Index / Fusion), **Forge, Runes, Relic Ward**, rebirths, **Safe Mode, Underdog luck, income-scaled events** | Full progression |
 | **3b** | MonetizationService, daily streak/quests, playtime gifts, leaderboards, mobile polish | Everything, also on phone emulation |
 | **4** | Analytics funnels (AnalyticsService), icon + thumbnails, soft launch, tuning | Real players, real numbers |
 
